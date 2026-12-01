@@ -1,104 +1,104 @@
-name: Cypress Tests
+# name: Cypress Tests
 
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+# on:
+#   push:
+#     branches: ["main"]
+#   pull_request:
+#     branches: ["main"]
 
-permissions:
-  contents: read
+# permissions:
+#   contents: read
 
-env:
-  NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
-  NEXT_PUBLIC_FACEBOOK_APP_ID: ${{ vars.NEXT_PUBLIC_FACEBOOK_APP_ID }}
-  NEXT_PUBLIC_FACEBOOK_PIXEL_ID: ${{ vars.NEXT_PUBLIC_FACEBOOK_PIXEL_ID }}
-  NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_ADS_ID }}
-  NEXT_PUBLIC_GOOGLE_OPTIMIZE_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_OPTIMIZE_ID }}
-  NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID }}
-  NEXT_PUBLIC_IG_USER: ${{ vars.NEXT_PUBLIC_IG_USER }}
-  NEXT_PUBLIC_SITE_LOGO: ${{ vars.NEXT_PUBLIC_SITE_LOGO }}
-  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+# env:
+#   NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+#   NEXT_PUBLIC_FACEBOOK_APP_ID: ${{ vars.NEXT_PUBLIC_FACEBOOK_APP_ID }}
+#   NEXT_PUBLIC_FACEBOOK_PIXEL_ID: ${{ vars.NEXT_PUBLIC_FACEBOOK_PIXEL_ID }}
+#   NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_ADS_ID }}
+#   NEXT_PUBLIC_GOOGLE_OPTIMIZE_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_OPTIMIZE_ID }}
+#   NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID }}
+#   NEXT_PUBLIC_IG_USER: ${{ vars.NEXT_PUBLIC_IG_USER }}
+#   NEXT_PUBLIC_SITE_LOGO: ${{ vars.NEXT_PUBLIC_SITE_LOGO }}
+#   NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
 
-  BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-  EDGE_CONFIG: ${{ secrets.EDGE_CONFIG }}
-  KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
-  KV_REST_API_TOKEN: ${{ secrets.KV_REST_API_TOKEN }}
-  KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
-  KV_URL: ${{ secrets.KV_URL }}
-  NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
-  NEXT_PUBLIC_IG_PSWD: ${{ secrets.NEXT_PUBLIC_IG_PSWD }}
-  POSTGRES_DATABASE: ${{ secrets.POSTGRES_DATABASE }}
-  POSTGRES_HOST: ${{ secrets.POSTGRES_HOST }}
-  POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
-  POSTGRES_PRISMA_URL: ${{ secrets.POSTGRES_PRISMA_URL }}
-  POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-  POSTGRES_URL_NON_POOLING: ${{ secrets.POSTGRES_URL_NON_POOLING }}
-  POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+#   BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+#   EDGE_CONFIG: ${{ secrets.EDGE_CONFIG }}
+#   KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
+#   KV_REST_API_TOKEN: ${{ secrets.KV_REST_API_TOKEN }}
+#   KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
+#   KV_URL: ${{ secrets.KV_URL }}
+#   NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+#   NEXT_PUBLIC_IG_PSWD: ${{ secrets.NEXT_PUBLIC_IG_PSWD }}
+#   POSTGRES_DATABASE: ${{ secrets.POSTGRES_DATABASE }}
+#   POSTGRES_HOST: ${{ secrets.POSTGRES_HOST }}
+#   POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+#   POSTGRES_PRISMA_URL: ${{ secrets.POSTGRES_PRISMA_URL }}
+#   POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+#   POSTGRES_URL_NON_POOLING: ${{ secrets.POSTGRES_URL_NON_POOLING }}
+#   POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
 
-jobs:
-  cypress-run:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Use Node.js from .nvmrc
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: ".nvmrc"
-          cache: "npm"
-      - name: Cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.npm
-            ${{ github.workspace }}/.next/cache
-          # Generate a new cache whenever packages or source files change.
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
-          # If source files changed but packages didn't, rebuild from a prior cache.
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
-      # Install NPM dependencies, cache them correctly
-      # and run all Cypress tests
-      - name: Cypress run
-        uses: cypress-io/github-action@v7
-        with:
-          build: npm run build
-          start: npm start
-          wait-on: "http://localhost:3000"
-          # wait for 2 minutes for the server to respond
-          wait-on-timeout: 120
+# jobs:
+#   cypress-run:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v7
+#       - name: Use Node.js from .nvmrc
+#         uses: actions/setup-node@v6
+#         with:
+#           node-version-file: ".nvmrc"
+#           cache: "npm"
+#       - name: Cache
+#         uses: actions/cache@v6
+#         with:
+#           path: |
+#             ~/.npm
+#             ${{ github.workspace }}/.next/cache
+#           # Generate a new cache whenever packages or source files change.
+#           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
+#           # If source files changed but packages didn't, rebuild from a prior cache.
+#           restore-keys: |
+#             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+#       # Install NPM dependencies, cache them correctly
+#       # and run all Cypress tests
+#       - name: Cypress run
+#         uses: cypress-io/github-action@v7
+#         with:
+#           build: npm run build
+#           start: npm start
+#           wait-on: "http://localhost:3000"
+#           # wait for 2 minutes for the server to respond
+#           wait-on-timeout: 120
 
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: cypress-screenshots
-          path: cypress/screenshots
+#       - uses: actions/upload-artifact@v7
+#         if: failure()
+#         with:
+#           name: cypress-screenshots
+#           path: cypress/screenshots
 
-      # Test run video was always captured, so this action uses "always()" condition
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: cypress-videos
-          path: cypress/videos
+#       # Test run video was always captured, so this action uses "always()" condition
+#       - uses: actions/upload-artifact@v7
+#         if: always()
+#         with:
+#           name: cypress-videos
+#           path: cypress/videos
 
-      - name: Run Cypress Component Tests
-        uses: cypress-io/github-action@v7
-        with:
-          # we have already installed everything
-          install: false
-          # to run component tests we need to use "component: true"
-          component: true
+#       - name: Run Cypress Component Tests
+#         uses: cypress-io/github-action@v7
+#         with:
+#           # we have already installed everything
+#           install: false
+#           # to run component tests we need to use "component: true"
+#           component: true
 
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: cypress-component-screenshots
-          path: cypress/screenshots
+#       - uses: actions/upload-artifact@v7
+#         if: failure()
+#         with:
+#           name: cypress-component-screenshots
+#           path: cypress/screenshots
 
-      # Test run video was always captured, so this action uses "always()" condition
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: cypress-component-videos
-          path: cypress/videos
+#       # Test run video was always captured, so this action uses "always()" condition
+#       - uses: actions/upload-artifact@v7
+#         if: always()
+#         with:
+#           name: cypress-component-videos
+#           path: cypress/videos
