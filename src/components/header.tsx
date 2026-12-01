@@ -16,7 +16,7 @@ const Header = () => {
           priority
           fill
           sizes="100vw"
-          quality={100}
+          quality={75}
           unoptimized={process.env.VERCEL_ENV !== "production"}
         />
       </div>
