@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
       {
         headers: [
           {
+            key: "Cache-Control",
+            value:
+              "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800",
+          },
+        ],
+        source: "/assets/:path*",
+      },
+      {
+        headers: [
+          {
             key: "Content-Type",
             value: "application/javascript; charset=utf-8",
           },
@@ -41,13 +51,14 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     localPatterns: [
       {
         pathname: "/assets/**",
       },
     ],
-    minimumCacheTTL: 2592000,
+    minimumCacheTTL: 2678400,
+    qualities: [75],
     remotePatterns: [
       {
         hostname: "**.facebook.com",
